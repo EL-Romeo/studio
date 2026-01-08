@@ -15,31 +15,17 @@ import {
 
 export default function SettingsPage() {
   return (
-    <Tabs defaultValue="warehouse">
-      <TabsList className="grid w-full grid-cols-3">
-        <TabsTrigger value="warehouse">Gudang</TabsTrigger>
+    <Tabs defaultValue="user">
+      <TabsList className="grid w-full grid-cols-2">
         <TabsTrigger value="user">User</TabsTrigger>
         <TabsTrigger value="theme">Tema</TabsTrigger>
       </TabsList>
-      <TabsContent value="warehouse">
-        <Card>
-          <CardHeader>
-            <CardTitle>Pengaturan Gudang</CardTitle>
-            <CardDescription>
-              Kelola daftar gudang Anda di sini.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2 text-center py-12">
-            <p className="text-muted-foreground">Fungsi pengaturan gudang akan tersedia di sini.</p>
-          </CardContent>
-        </Card>
-      </TabsContent>
       <TabsContent value="user">
         <Card>
           <CardHeader>
             <CardTitle>Manajemen Pengguna</CardTitle>
             <CardDescription>
-              Kelola pengguna dan hak akses.
+              Kelola pengguna dan hak akses. Setiap pengguna akan memiliki gudang yang terkait.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-2 text-center py-12">
