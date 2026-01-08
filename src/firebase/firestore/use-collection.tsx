@@ -8,6 +8,7 @@ import {
   DocumentData,
   FirestoreError,
   QuerySnapshot,
+  queryEqual,
 } from 'firebase/firestore';
 import { useEffect, useState, useRef } from 'react';
 
@@ -24,8 +25,9 @@ export function useCollection<T>(query: Query<DocumentData> | null) {
         return;
     }
     
-    // Check if the query has changed
-    if(queryRef.current && query.isEqual(queryRef.current)) return;
+    if(queryRef.current && queryEqual(query, queryRef.current)) {
+      return;
+    }
     queryRef.current = query;
 
 
