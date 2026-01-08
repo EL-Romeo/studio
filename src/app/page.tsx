@@ -68,6 +68,8 @@ export default function LoginPage() {
         description = "Email atau password yang Anda masukkan salah.";
       } else if (error.code === 'auth/invalid-email') {
         description = "Format email yang Anda masukkan tidak valid.";
+      } else if (error.code === 'auth/configuration-not-found') {
+        description = "Konfigurasi otentikasi tidak ditemukan. Harap aktifkan login dengan email/password di Firebase Console Anda.";
       }
       toast({
         variant: "destructive",
@@ -130,7 +132,7 @@ export default function LoginPage() {
         <CardHeader>
           <CardTitle className="text-2xl">Login</CardTitle>
           <CardDescription>
-            Enter your credentials to access your account.
+            Masukkan kredensial Anda untuk mengakses akun Anda.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4">
@@ -179,7 +181,7 @@ export default function LoginPage() {
             Sign in
           </Button>
           <div className="text-center text-sm text-muted-foreground">
-            Don&apos;t have an account?{" "}
+            Belum punya akun?{" "}
             <Button variant="link" className="p-0 h-auto" onClick={handleSignUp}>
               Sign up
             </Button>
