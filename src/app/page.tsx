@@ -32,6 +32,11 @@ export default function LoginPage() {
   const [role, setRole] = useState("salesperson");
   const { toast } = useToast();
 
+  const validateEmail = (email: string) => {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(String(email).toLowerCase());
+  };
+
   const handleSignIn = async () => {
     if (!auth) return;
 
@@ -40,6 +45,15 @@ export default function LoginPage() {
         variant: "destructive",
         title: "Input Tidak Lengkap",
         description: "Mohon masukkan email dan password.",
+      });
+      return;
+    }
+
+    if (!validateEmail(email)) {
+      toast({
+        variant: "destructive",
+        title: "Format Email Salah",
+        description: "Mohon masukkan alamat email yang valid.",
       });
       return;
     }
@@ -71,6 +85,15 @@ export default function LoginPage() {
         variant: "destructive",
         title: "Input Tidak Lengkap",
         description: "Mohon masukkan email dan password untuk mendaftar.",
+      });
+      return;
+    }
+
+    if (!validateEmail(email)) {
+      toast({
+        variant: "destructive",
+        title: "Format Email Salah",
+        description: "Mohon masukkan alamat email yang valid untuk mendaftar.",
       });
       return;
     }
