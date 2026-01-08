@@ -41,37 +41,52 @@ export default function ItemManagementPage() {
     : null;
   const { data: inventory = [], loading, error } = useCollection<InventoryItem>(inventoryCollectionRef);
 
+  /**
+   * Menangani unggahan file Excel untuk mengimpor item inventaris.
+   * Fungsi ini membaca file, mem-parsing datanya, dan menyimpannya ke Firestore.
+   */
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file || !firestore) return;
 
     const reader = new FileReader();
     reader.onload = async (e) => {
-      const data = new Uint8Array(e.target?.result as ArrayBuffer);
-      const workbook = XLSX.read(data, { type: "array" });
-      const sheetName = workbook.SheetNames[0];
-      const worksheet = workbook.Sheets[sheetName];
-      const json: any[][] = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+      try {
+        const data = new Uint8Array(e.target?.result as ArrayBuffer);
+        const workbook = XLSX.read(data, { type: "array" });
+        const sheetName = workbook.SheetNames[0]; // Ambil sheet pertama
+        const worksheet = workbook.Sheets[sheetName];
+        
+        // Konversi sheet menjadi array dari array (setiap array dalam merepresentasikan satu baris)
+        const json: any[][] = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
 
-      const newItems: InventoryItem[] = json
-        .slice(0)
-        .map((row: any, index) => ({
-          id: `item-${Date.now()}-${index}`,
-          name: row[0] || "N/A",
-          stock: parseInt(row[1]) || 0,
-          sku: `SKU-${Date.now()}-${index}`,
-          category: "Uncategorized",
-          reorderPoint: 10,
-        }))
-        .filter(item => item.name !== "N/A");
+        // Petakan setiap baris ke objek InventoryItem
+        // Kolom A (index 0) adalah nama, Kolom B (index 1) adalah stok
+        const newItems: InventoryItem[] = json
+          .slice(0) // Mulai dari baris pertama
+          .map((row: any, index) => ({
+            id: `item-${Date.now()}-${index}`, // ID sementara, akan diganti oleh Firestore
+            name: row[0] || "N/A", // Ambil data dari kolom A
+            stock: parseInt(row[1]) || 0, // Ambil data dari kolom B
+            sku: `SKU-${Date.now()}-${index}`,
+            category: "Uncategorized",
+            reorderPoint: 10,
+          }))
+          .filter(item => item.name && item.name !== "N/A"); // Filter baris yang tidak memiliki nama
 
-      if (newItems.length > 0) {
-        const batch = writeBatch(firestore);
-        newItems.forEach((item) => {
-          const docRef = doc(collection(firestore, "users", DEMO_USER_ID, "inventory"));
-          batch.set(docRef, { ...item, id: docRef.id });
-        });
-        await batch.commit();
+        // Simpan item baru ke Firestore menggunakan batch write untuk efisiensi
+        if (newItems.length > 0) {
+          const batch = writeBatch(firestore);
+          newItems.forEach((item) => {
+            const docRef = doc(collection(firestore, "users", DEMO_USER_ID, "inventory"));
+            // id item akan digenerate otomatis oleh Firestore
+            batch.set(docRef, { ...item, id: docRef.id }); 
+          });
+          await batch.commit();
+          console.log(`${newItems.length} item berhasil diimpor dan disimpan.`);
+        }
+      } catch (error) {
+        console.error("Gagal memproses file Excel:", error);
       }
     };
     reader.readAsArrayBuffer(file);
