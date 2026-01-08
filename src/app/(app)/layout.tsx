@@ -1,3 +1,5 @@
+
+"use client"
 import Link from "next/link";
 import {
   Bell,
@@ -30,6 +32,7 @@ import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { UserNav } from "@/components/user-nav";
 import Logo from "@/components/logo";
+import { NavLink } from "@/components/nav-link";
 
 export default function AppLayout({
   children,
@@ -48,34 +51,22 @@ export default function AppLayout({
           </div>
           <div className="flex-1">
             <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
-              <Link
-                href="/dashboard"
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sidebar-foreground transition-all hover:text-sidebar-foreground hover:bg-sidebar-accent"
-              >
+              <NavLink href="/dashboard">
                 <Home className="h-4 w-4" />
                 Dashboard
-              </Link>
-              <Link
-                href="/sales"
-                className="flex items-center gap-3 rounded-lg bg-accent px-3 py-2 text-accent-foreground font-bold transition-all"
-              >
+              </NavLink>
+              <NavLink href="/sales">
                 <ShoppingCart className="h-4 w-4" />
                 Penjualan
-              </Link>
-              <Link
-                href="/purchases"
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sidebar-foreground transition-all hover:text-sidebar-foreground hover:bg-sidebar-accent"
-              >
+              </NavLink>
+              <NavLink href="/purchases">
                 <Package className="h-4 w-4" />
                 Barang Masuk{" "}
-              </Link>
-              <Link
-                href="/inventory"
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sidebar-foreground transition-all hover:text-sidebar-foreground hover:bg-sidebar-accent"
-              >
+              </NavLink>
+              <NavLink href="/inventory">
                 <Users className="h-4 w-4" />
                 Kelola Barang
-              </Link>
+              </NavLink>
             </nav>
           </div>
         </div>
@@ -102,34 +93,22 @@ export default function AppLayout({
                   <Logo className="h-6 w-6" />
                   <span className="sr-only">NEO GROSIR</span>
                 </Link>
-                <Link
-                  href="/dashboard"
-                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-sidebar-foreground hover:text-foreground"
-                >
+                <NavLink href="/dashboard" isMobile>
                   <Home className="h-5 w-5" />
                   Dashboard
-                </Link>
-                <Link
-                  href="/sales"
-                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl bg-accent px-3 py-2 text-accent-foreground hover:text-foreground"
-                >
+                </NavLink>
+                <NavLink href="/sales" isMobile>
                   <ShoppingCart className="h-5 w-5" />
                   Penjualan
-                </Link>
-                <Link
-                  href="/purchases"
-                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-sidebar-foreground hover:text-foreground"
-                >
+                </NavLink>
+                <NavLink href="/purchases" isMobile>
                   <Package className="h-5 w-5" />
                   Barang Masuk
-                </Link>
-                <Link
-                  href="/inventory"
-                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-sidebar-foreground hover:text-foreground"
-                >
+                </NavLink>
+                <NavLink href="/inventory" isMobile>
                   <Users className="h-5 w-5" />
                   Kelola Barang
-                </Link>
+                </NavLink>
               </nav>
             </SheetContent>
           </Sheet>
