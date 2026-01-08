@@ -16,9 +16,9 @@ import Logo from "@/components/logo";
 export default function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
-      <div className="mb-6 flex items-center gap-2 text-2xl font-bold text-primary">
+      <div className="mb-6 flex items-center gap-2 text-2xl font-bold text-foreground">
         <Logo className="h-8 w-8" />
-        <h1 className="font-headline">NEO GROSIR</h1>
+        <h1 className="font-headline text-2xl">NEO GROSIR</h1>
       </div>
       <Card className="w-full max-w-sm">
         <CardHeader>
@@ -56,7 +56,7 @@ export default function LoginPage() {
           </div>
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
-          <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90" asChild>
+          <Button className="w-full" asChild>
             <Link href="/dashboard">Sign in</Link>
           </Button>
           <div className="text-center text-sm text-muted-foreground">

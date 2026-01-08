@@ -48,7 +48,7 @@ export default function AppLayout({
           <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
             <Link href="/" className="flex items-center gap-2 font-semibold">
               <Logo className="h-6 w-6" />
-              <span className="font-headline">NEO GROSIR</span>
+              <span className="font-headline text-lg">NEO GROSIR</span>
             </Link>
           </div>
           <div className="flex-1">
