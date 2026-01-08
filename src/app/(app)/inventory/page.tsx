@@ -58,35 +58,37 @@ export default function ItemManagementPage() {
         const worksheet = workbook.Sheets[sheetName];
         
         // Konversi sheet menjadi array dari array (setiap array dalam merepresentasikan satu baris)
+        // Header: 1 berarti baris pertama adalah header, tapi kita akan mengabaikannya
         const json: any[][] = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
 
         // Petakan setiap baris ke objek InventoryItem
         // Kolom A (index 0) adalah nama, Kolom B (index 1) adalah stok
-        const newItems: InventoryItem[] = json
-          .slice(0) // Mulai dari baris pertama
-          .map((row: any, index) => ({
-            id: `item-${Date.now()}-${index}`, // ID sementara, akan diganti oleh Firestore
+        const newItems: Omit<InventoryItem, 'id'>[] = json
+          .slice(1) // Mulai dari baris kedua untuk mengabaikan header
+          .map((row: any) => ({
             name: row[0] || "N/A", // Ambil data dari kolom A
             stock: parseInt(row[1]) || 0, // Ambil data dari kolom B
-            sku: `SKU-${Date.now()}-${index}`,
+            sku: `SKU-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`,
             category: "Uncategorized",
             reorderPoint: 10,
           }))
           .filter(item => item.name && item.name !== "N/A"); // Filter baris yang tidak memiliki nama
 
         // Simpan item baru ke Firestore menggunakan batch write untuk efisiensi
-        if (newItems.length > 0) {
+        if (newItems.length > 0 && firestore) {
           const batch = writeBatch(firestore);
+          const inventoryCol = collection(firestore, "users", DEMO_USER_ID, "inventory");
           newItems.forEach((item) => {
-            const docRef = doc(collection(firestore, "users", DEMO_USER_ID, "inventory"));
-            // id item akan digenerate otomatis oleh Firestore
-            batch.set(docRef, { ...item, id: docRef.id }); 
+            const docRef = doc(inventoryCol); // Biarkan Firestore membuat ID unik
+            batch.set(docRef, item); 
           });
           await batch.commit();
           console.log(`${newItems.length} item berhasil diimpor dan disimpan.`);
+          alert(`${newItems.length} item berhasil diimpor!`);
         }
       } catch (error) {
         console.error("Gagal memproses file Excel:", error);
+        alert("Gagal memproses file. Pastikan formatnya benar (Kolom A: Nama, Kolom B: Stok).");
       }
     };
     reader.readAsArrayBuffer(file);
@@ -144,6 +146,13 @@ export default function ItemManagementPage() {
                       </TableCell>
                     </TableRow>
                   )}
+                  {error && (
+                     <TableRow>
+                      <TableCell colSpan={2} className="text-center text-destructive">
+                        Gagal memuat data: {error.message}
+                      </TableCell>
+                    </TableRow>
+                  )}
                   {!loading && inventory.length > 0 ? (
                     inventory.map((item) => (
                       <TableRow key={item.id}>
@@ -155,7 +164,7 @@ export default function ItemManagementPage() {
                     !loading && (
                       <TableRow>
                         <TableCell colSpan={2} className="text-center">
-                          Tidak ada barang di gudang.
+                          Tidak ada barang di gudang. Silakan tambah item atau impor dari Excel.
                         </TableCell>
                       </TableRow>
                     )
