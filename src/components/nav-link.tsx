@@ -20,7 +20,7 @@ export function NavLink({ href, children, isMobile = false }: NavLinkProps) {
       <Link
         href={href}
         className={cn(
-          "mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-sidebar-foreground hover:text-foreground",
+          "mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-sidebar-foreground hover:text-accent-foreground hover:bg-accent",
           isActive && "bg-accent text-accent-foreground"
         )}
       >
