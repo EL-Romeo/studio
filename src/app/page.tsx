@@ -23,6 +23,8 @@ import {
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Terminal } from "lucide-react";
 
 export default function LoginPage() {
   const auth = useAuth();
@@ -30,6 +32,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState("admin@example.com");
   const [password, setPassword] = useState("admin");
   const [role, setRole] = useState("salesperson");
+  const [authError, setAuthError] = useState<{ title: string; description: string } | null>(null);
   const { toast } = useToast();
 
   const handleSignUp = async () => {
@@ -43,6 +46,7 @@ export default function LoginPage() {
   };
 
   const handleSignIn = async () => {
+    setAuthError(null);
     if (!auth) {
       toast({
         variant: "destructive",
@@ -56,8 +60,12 @@ export default function LoginPage() {
       await signInWithEmailAndPassword(auth, email, password);
       router.push("/dashboard");
     } catch (error: any) {
-      if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
-        // Jika pengguna tidak ditemukan, coba daftarkan sebagai pengguna baru
+      if (error.code === 'auth/configuration-not-found') {
+        setAuthError({
+          title: "Aksi Diperlukan: Aktifkan Metode Login",
+          description: "Metode login 'Email/Password' belum aktif di proyek Firebase Anda. Harap buka Firebase Console, navigasi ke Authentication > Sign-in method, dan aktifkan."
+        });
+      } else if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
         await handleSignUp();
       } else {
         handleAuthError(error);
@@ -66,15 +74,10 @@ export default function LoginPage() {
   };
 
   const handleAuthError = (error: any) => {
-    console.error(`Authentication Error:`, error);
     let title = "Autentikasi Gagal";
     let description = "Terjadi kesalahan yang tidak diketahui.";
 
     switch (error.code) {
-      case 'auth/configuration-not-found':
-        title = "Konfigurasi Firebase Belum Selesai";
-        description = "METODE LOGIN NONAKTIF: Anda harus mengaktifkan 'Email/Password' sebagai metode login di Firebase Console proyek Anda.";
-        break;
       case 'auth/invalid-email':
         description = "Format email yang Anda masukkan tidak valid.";
         break;
@@ -115,6 +118,15 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4">
+          {authError && (
+             <Alert variant="destructive">
+               <Terminal className="h-4 w-4" />
+               <AlertTitle>{authError.title}</AlertTitle>
+               <AlertDescription>
+                 {authError.description}
+               </AlertDescription>
+             </Alert>
+          )}
           <div className="grid gap-2">
             <Label htmlFor="email">Email</Label>
             <Input
