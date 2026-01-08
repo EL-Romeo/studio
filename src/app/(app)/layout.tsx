@@ -9,6 +9,7 @@ import {
   Package2,
   ShoppingCart,
   Users,
+  Archive,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -67,6 +68,10 @@ export default function AppLayout({
                 <Users className="h-4 w-4" />
                 Kelola Barang
               </NavLink>
+              <NavLink href="/stock">
+                <Archive className="h-4 w-4" />
+                Stok
+              </NavLink>
             </nav>
           </div>
         </div>
@@ -108,6 +113,10 @@ export default function AppLayout({
                 <NavLink href="/inventory" isMobile>
                   <Users className="h-5 w-5" />
                   Kelola Barang
+                </NavLink>
+                 <NavLink href="/stock" isMobile>
+                  <Archive className="h-5 w-5" />
+                  Stok
                 </NavLink>
               </nav>
             </SheetContent>
