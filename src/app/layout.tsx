@@ -6,7 +6,7 @@ import "./globals.css";
 import { FirebaseClientProvider } from "@/firebase/client-provider";
 
 export const metadata: Metadata = {
-  title: "VentaPro",
+  title: "NEO GROSIR MADIUN",
   description: "Aplikasi manajemen penjualan dan inventaris yang efisien.",
 };
 
