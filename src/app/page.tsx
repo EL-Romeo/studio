@@ -37,8 +37,25 @@ export default function LoginPage() {
     return re.test(String(email).toLowerCase());
   };
 
-  const handleSignIn = async () => {
+  const handleSignUp = async () => {
     if (!auth) return;
+    try {
+      await createUserWithEmailAndPassword(auth, email, password);
+      router.push("/dashboard");
+    } catch (error: any) {
+      handleAuthError(error, "signup");
+    }
+  };
+
+  const handleSignIn = async () => {
+    if (!auth) {
+      toast({
+        variant: "destructive",
+        title: "Layanan Autentikasi Tidak Tersedia",
+        description: "Harap segarkan halaman dan coba lagi.",
+      });
+      return;
+    }
 
     if (!email || !password) {
       toast({
@@ -62,73 +79,56 @@ export default function LoginPage() {
       await signInWithEmailAndPassword(auth, email, password);
       router.push("/dashboard");
     } catch (error: any) {
-      console.error("Error signing in: ", error);
-      let description = "Terjadi kesalahan saat mencoba masuk.";
-      if (error.code === 'auth/configuration-not-found') {
-        description = "METODE LOGIN NONAKTIF: Anda perlu mengaktifkan login dengan Email/Password di Firebase Console untuk proyek Anda.";
-      } else if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+      if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
+        // Jika pengguna tidak ditemukan, coba daftarkan sebagai pengguna baru
+        await handleSignUp();
+      } else {
+        handleAuthError(error, "signin");
+      }
+    }
+  };
+
+  const handleAuthError = (error: any, context: "signin" | "signup") => {
+    console.error(`Error during ${context}:`, error);
+    let title = context === "signin" ? "Gagal Masuk" : "Gagal Mendaftar";
+    let description = "Terjadi kesalahan yang tidak diketahui.";
+
+    switch (error.code) {
+      case 'auth/configuration-not-found':
+        title = "Konfigurasi Firebase Belum Selesai";
+        description = "METODE LOGIN NONAKTIF: Anda harus mengaktifkan 'Email/Password' sebagai metode login di Firebase Console proyek Anda.";
+        break;
+      case 'auth/invalid-email':
+        description = "Format email yang Anda masukkan tidak valid.";
+        break;
+      case 'auth/wrong-password':
+      case 'auth/invalid-credential':
         description = "Email atau password yang Anda masukkan salah.";
-      } else if (error.code === 'auth/invalid-email') {
-        description = "Format email yang Anda masukkan tidak valid.";
-      }
-      toast({
-        variant: "destructive",
-        title: "Gagal Masuk",
-        description: description,
-      });
-    }
-  };
-
-  const handleSignUp = async () => {
-    if (!auth) return;
-
-     if (!email || !password) {
-      toast({
-        variant: "destructive",
-        title: "Input Tidak Lengkap",
-        description: "Mohon masukkan email dan password untuk mendaftar.",
-      });
-      return;
-    }
-
-    if (!validateEmail(email)) {
-      toast({
-        variant: "destructive",
-        title: "Format Email Salah",
-        description: "Mohon masukkan alamat email yang valid untuk mendaftar.",
-      });
-      return;
-    }
-
-    try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      // You might want to store the role in Firestore here
-      router.push("/dashboard");
-    } catch (error: any) {
-      console.error("Error signing up: ", error);
-      let description = "Terjadi kesalahan saat mencoba mendaftar.";
-       if (error.code === 'auth/email-already-in-use') {
+        break;
+      case 'auth/email-already-in-use':
         description = "Email ini sudah terdaftar. Silakan coba masuk.";
-      } else if (error.code === 'auth/weak-password') {
+        break;
+      case 'auth/weak-password':
         description = "Password terlalu lemah. Gunakan minimal 6 karakter.";
-      } else if (error.code === 'auth/invalid-email') {
-        description = "Format email yang Anda masukkan tidak valid.";
-      } else if (error.code === 'auth/configuration-not-found') {
-        description = "METODE LOGIN NONAKTIF: Anda perlu mengaktifkan login dengan Email/Password di Firebase Console untuk proyek Anda.";
-      }
-      toast({
-        variant: "destructive",
-        title: "Gagal Mendaftar",
-        description: description,
-      });
+        break;
+      default:
+        description = `Terjadi kesalahan: ${error.message}`;
+        break;
     }
+
+    toast({
+      variant: "destructive",
+      title: title,
+      description: description,
+    });
   };
+
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
       <div className="mb-6 flex items-center gap-2 text-2xl font-bold text-foreground">
         <Logo className="h-8 w-8" />
-        <h1 className="font-headline text-2xl">PENJUALAN NEO GROUP MADIUN</h1>
+        <h1 className="font-headline text-2xl">VentaPro</h1>
       </div>
       <Card className="w-full max-w-sm">
         <CardHeader>
