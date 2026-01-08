@@ -1,4 +1,6 @@
 
+"use client"
+
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -33,7 +35,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-
+import { ThemeSwitcher } from "@/components/theme-switcher"
 
 export default function SettingsPage() {
   return (
@@ -130,8 +132,8 @@ export default function SettingsPage() {
               Sesuaikan tampilan aplikasi agar sesuai dengan preferensi Anda.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-2 text-center py-12">
-            <p className="text-muted-foreground">Fungsi pengaturan tema akan tersedia di sini.</p>
+          <CardContent>
+            <ThemeSwitcher />
           </CardContent>
         </Card>
       </TabsContent>
