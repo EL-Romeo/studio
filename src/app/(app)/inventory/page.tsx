@@ -27,22 +27,23 @@ import {
 } from "@/components/ui/tabs";
 import * as XLSX from "xlsx";
 import type { InventoryItem } from "@/app/lib/definitions";
-import { useUser, useFirestore, useCollection } from "@/firebase";
+import { useFirestore, useCollection } from "@/firebase";
 import { collection, writeBatch, doc } from "firebase/firestore";
+
+const DEMO_USER_ID = "local-user";
 
 export default function ItemManagementPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { user } = useUser();
   const firestore = useFirestore();
 
-  const inventoryCollectionRef = user && firestore
-    ? collection(firestore, "users", user.uid, "inventory")
+  const inventoryCollectionRef = firestore
+    ? collection(firestore, "users", DEMO_USER_ID, "inventory")
     : null;
   const { data: inventory = [], loading, error } = useCollection<InventoryItem>(inventoryCollectionRef);
 
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (!file || !firestore || !user) return;
+    if (!file || !firestore) return;
 
     const reader = new FileReader();
     reader.onload = async (e) => {
@@ -67,7 +68,7 @@ export default function ItemManagementPage() {
       if (newItems.length > 0) {
         const batch = writeBatch(firestore);
         newItems.forEach((item) => {
-          const docRef = doc(collection(firestore, "users", user.uid, "inventory"));
+          const docRef = doc(collection(firestore, "users", DEMO_USER_ID, "inventory"));
           batch.set(docRef, { ...item, id: docRef.id });
         });
         await batch.commit();

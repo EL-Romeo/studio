@@ -32,7 +32,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { UserNav } from "@/components/user-nav";
 import Logo from "@/components/logo";
 import { NavLink } from "@/components/nav-link";
 
@@ -133,7 +132,6 @@ export default function AppLayout({
           <div className="w-full flex-1">
             {/* Can add a search bar here if needed */}
           </div>
-          <UserNav />
         </header>
         <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 bg-background">
           {children}
