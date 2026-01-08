@@ -4,7 +4,7 @@ import Link from "next/link";
 import {
   Home,
   Package,
-  Package2,
+  Menu,
   ShoppingCart,
   Users,
   Archive,
@@ -71,11 +71,11 @@ export default function AppLayout({
             <SheetTrigger asChild>
               <Button
                 variant="outline"
-                size="icon"
+                size="sm"
                 className="shrink-0 md:hidden"
               >
-                <Package2 className="h-5 w-5" />
-                <span className="sr-only">Toggle navigation menu</span>
+                <Menu className="h-5 w-5" />
+                <span className="ml-2">Menu</span>
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="flex flex-col bg-sidebar text-sidebar-foreground border-none">
