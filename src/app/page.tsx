@@ -32,18 +32,13 @@ export default function LoginPage() {
   const [role, setRole] = useState("salesperson");
   const { toast } = useToast();
 
-  const validateEmail = (email: string) => {
-    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return re.test(String(email).toLowerCase());
-  };
-
   const handleSignUp = async () => {
     if (!auth) return;
     try {
       await createUserWithEmailAndPassword(auth, email, password);
       router.push("/dashboard");
     } catch (error: any) {
-      handleAuthError(error, "signup");
+      handleAuthError(error);
     }
   };
 
@@ -56,25 +51,7 @@ export default function LoginPage() {
       });
       return;
     }
-
-    if (!email || !password) {
-      toast({
-        variant: "destructive",
-        title: "Input Tidak Lengkap",
-        description: "Mohon masukkan email dan password.",
-      });
-      return;
-    }
-
-    if (!validateEmail(email)) {
-      toast({
-        variant: "destructive",
-        title: "Format Email Salah",
-        description: "Mohon masukkan alamat email yang valid.",
-      });
-      return;
-    }
-
+    
     try {
       await signInWithEmailAndPassword(auth, email, password);
       router.push("/dashboard");
@@ -83,14 +60,14 @@ export default function LoginPage() {
         // Jika pengguna tidak ditemukan, coba daftarkan sebagai pengguna baru
         await handleSignUp();
       } else {
-        handleAuthError(error, "signin");
+        handleAuthError(error);
       }
     }
   };
 
-  const handleAuthError = (error: any, context: "signin" | "signup") => {
-    console.error(`Error during ${context}:`, error);
-    let title = context === "signin" ? "Gagal Masuk" : "Gagal Mendaftar";
+  const handleAuthError = (error: any) => {
+    console.error(`Authentication Error:`, error);
+    let title = "Autentikasi Gagal";
     let description = "Terjadi kesalahan yang tidak diketahui.";
 
     switch (error.code) {
