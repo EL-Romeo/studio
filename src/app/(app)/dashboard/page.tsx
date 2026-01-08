@@ -1,3 +1,4 @@
+
 "use client"
 import {
   Activity,
@@ -140,9 +141,9 @@ export default function Dashboard() {
           <CardHeader>
             <CardTitle>Ringkasan</CardTitle>
           </CardHeader>
-          <CardContent className="pl-2">
+          <CardContent className="pl-2 h-[350px]">
             {chartData.length > 0 && (
-            <ResponsiveContainer width="100%" height={350}>
+            <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
                 <XAxis
                   dataKey="name"
