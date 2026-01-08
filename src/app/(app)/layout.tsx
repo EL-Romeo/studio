@@ -64,17 +64,17 @@ export default function AppLayout({
               </Link>
               <Link
                 href="/purchases"
-                className="flex items-center gap-3 rounded-lg bg-sidebar-accent px-3 py-2 text-sidebar-primary-foreground font-bold transition-all"
+                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sidebar-foreground transition-all hover:text-sidebar-foreground hover:bg-sidebar-accent"
               >
                 <Package className="h-4 w-4" />
                 Purchases{" "}
               </Link>
               <Link
                 href="/inventory"
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sidebar-foreground transition-all hover:text-sidebar-foreground hover:bg-sidebar-accent"
+                className="flex items-center gap-3 rounded-lg bg-sidebar-accent px-3 py-2 text-sidebar-primary-foreground font-bold transition-all"
               >
                 <Users className="h-4 w-4" />
-                Inventory
+                Kelola Barang
               </Link>
             </nav>
           </div>
@@ -127,7 +127,7 @@ export default function AppLayout({
                 </Link>
                 <Link
                   href="/sales"
-                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl bg-sidebar-accent px-3 py-2 text-sidebar-primary-foreground hover:text-foreground"
+                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-sidebar-foreground hover:text-foreground"
                 >
                   <ShoppingCart className="h-5 w-5" />
                   Sales
@@ -141,10 +141,10 @@ export default function AppLayout({
                 </Link>
                 <Link
                   href="/inventory"
-                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-sidebar-foreground hover:text-foreground"
+                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl bg-sidebar-accent px-3 py-2 text-sidebar-primary-foreground hover:text-foreground"
                 >
                   <Users className="h-5 w-5" />
-                  Inventory
+                  Kelola Barang
                 </Link>
               </nav>
             </SheetContent>
