@@ -29,6 +29,7 @@ export default function ItemManagementPage() {
       <div className="flex items-center justify-between">
         <TabsList>
           <TabsTrigger value="items">Kelola Item</TabsTrigger>
+          <TabsTrigger value="stok">Stok</TabsTrigger>
           <TabsTrigger value="stock_opname">Stok Opname</TabsTrigger>
           <TabsTrigger value="stock_transfer">Transfer Stok</TabsTrigger>
           <TabsTrigger value="stock_card">Kartu Stok</TabsTrigger>
@@ -74,6 +75,39 @@ export default function ItemManagementPage() {
           <CardFooter>
             <div className="text-xs text-muted-foreground">
               Menampilkan <strong>{inventory.length}</strong> dari <strong>{inventory.length}</strong> barang
+            </div>
+          </CardFooter>
+        </Card>
+      </TabsContent>
+       <TabsContent value="stok">
+        <Card>
+          <CardHeader>
+            <CardTitle>Stok Semua Gudang</CardTitle>
+            <CardDescription>
+              Daftar semua barang dari semua gudang.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Nama Barang</TableHead>
+                  <TableHead>Nama Gudang</TableHead>
+                  <TableHead className="text-right">Jumlah</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                 <TableRow>
+                    <TableCell colSpan={3} className="text-center">
+                      Belum ada data stok barang.
+                    </TableCell>
+                  </TableRow>
+              </TableBody>
+            </Table>
+          </CardContent>
+           <CardFooter>
+            <div className="text-xs text-muted-foreground">
+              Menampilkan <strong>0</strong> barang
             </div>
           </CardFooter>
         </Card>
