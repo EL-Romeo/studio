@@ -60,14 +60,14 @@ export default function AppLayout({
                 className="flex items-center gap-3 rounded-lg bg-accent px-3 py-2 text-accent-foreground font-bold transition-all"
               >
                 <ShoppingCart className="h-4 w-4" />
-                Sales
+                Penjualan
               </Link>
               <Link
                 href="/purchases"
                 className="flex items-center gap-3 rounded-lg px-3 py-2 text-sidebar-foreground transition-all hover:text-sidebar-foreground hover:bg-sidebar-accent"
               >
                 <Package className="h-4 w-4" />
-                Purchases{" "}
+                Barang Masuk{" "}
               </Link>
               <Link
                 href="/inventory"
@@ -114,14 +114,14 @@ export default function AppLayout({
                   className="mx-[-0.65rem] flex items-center gap-4 rounded-xl bg-accent px-3 py-2 text-accent-foreground hover:text-foreground"
                 >
                   <ShoppingCart className="h-5 w-5" />
-                  Sales
+                  Penjualan
                 </Link>
                 <Link
                   href="/purchases"
                   className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-sidebar-foreground hover:text-foreground"
                 >
                   <Package className="h-5 w-5" />
-                  Purchases
+                  Barang Masuk
                 </Link>
                 <Link
                   href="/inventory"
