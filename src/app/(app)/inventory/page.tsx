@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -27,36 +27,51 @@ import {
 } from "@/components/ui/tabs";
 import * as XLSX from "xlsx";
 import type { InventoryItem } from "@/app/lib/definitions";
+import { useUser, useFirestore, useCollection } from "@/firebase";
+import { collection, writeBatch, doc } from "firebase/firestore";
 
 export default function ItemManagementPage() {
-  const [inventory, setInventory] = useState<InventoryItem[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const { user } = useUser();
+  const firestore = useFirestore();
 
-  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const inventoryCollectionRef = user && firestore
+    ? collection(firestore, "users", user.uid, "inventory")
+    : null;
+  const { data: inventory = [], loading, error } = useCollection<InventoryItem>(inventoryCollectionRef);
+
+  const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (!file) return;
+    if (!file || !firestore || !user) return;
 
     const reader = new FileReader();
-    reader.onload = (e) => {
+    reader.onload = async (e) => {
       const data = new Uint8Array(e.target?.result as ArrayBuffer);
       const workbook = XLSX.read(data, { type: "array" });
       const sheetName = workbook.SheetNames[0];
       const worksheet = workbook.Sheets[sheetName];
-      const json = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+      const json: any[][] = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
 
       const newItems: InventoryItem[] = json
-        .slice(0) // Start from the first row as per user request
+        .slice(0)
         .map((row: any, index) => ({
           id: `item-${Date.now()}-${index}`,
-          name: row[0] || "N/A", // A1 is name
-          stock: parseInt(row[1]) || 0, // B1 is quantity
+          name: row[0] || "N/A",
+          stock: parseInt(row[1]) || 0,
           sku: `SKU-${Date.now()}-${index}`,
           category: "Uncategorized",
           reorderPoint: 10,
         }))
-        .filter(item => item.name !== "N/A"); // Filter out empty rows
+        .filter(item => item.name !== "N/A");
 
-      setInventory((prevInventory) => [...prevInventory, ...newItems]);
+      if (newItems.length > 0) {
+        const batch = writeBatch(firestore);
+        newItems.forEach((item) => {
+          const docRef = doc(collection(firestore, "users", user.uid, "inventory"));
+          batch.set(docRef, { ...item, id: docRef.id });
+        });
+        await batch.commit();
+      }
     };
     reader.readAsArrayBuffer(file);
   };
@@ -106,7 +121,14 @@ export default function ItemManagementPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {inventory.length > 0 ? (
+                  {loading && (
+                     <TableRow>
+                      <TableCell colSpan={2} className="text-center">
+                        Memuat data...
+                      </TableCell>
+                    </TableRow>
+                  )}
+                  {!loading && inventory.length > 0 ? (
                     inventory.map((item) => (
                       <TableRow key={item.id}>
                         <TableCell className="font-medium">{item.name}</TableCell>
@@ -114,11 +136,13 @@ export default function ItemManagementPage() {
                       </TableRow>
                     ))
                   ) : (
-                    <TableRow>
-                      <TableCell colSpan={2} className="text-center">
-                        Tidak ada barang di gudang.
-                      </TableCell>
-                    </TableRow>
+                    !loading && (
+                      <TableRow>
+                        <TableCell colSpan={2} className="text-center">
+                          Tidak ada barang di gudang.
+                        </TableCell>
+                      </TableRow>
+                    )
                   )}
                 </TableBody>
               </Table>

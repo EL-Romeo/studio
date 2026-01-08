@@ -1,3 +1,6 @@
+
+"use client";
+
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,13 +15,62 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import Logo from "@/components/logo";
+import { useAuth } from "@/firebase";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function LoginPage() {
+  const auth = useAuth();
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState("salesperson");
+  const { toast } = useToast();
+
+  const handleSignIn = async () => {
+    if (!auth) return;
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      router.push("/dashboard");
+    } catch (error: any) {
+      console.error("Error signing in: ", error);
+      toast({
+        variant: "destructive",
+        title: "Gagal Masuk",
+        description: error.message,
+      });
+    }
+  };
+
+  // This is a simplified signup for demo purposes.
+  // In a real app, you'd likely have a separate signup page
+  // or a more robust user creation flow.
+  const handleSignUp = async () => {
+    if (!auth) return;
+    try {
+      await createUserWithEmailAndPassword(auth, email, password);
+      // You might want to store the role in Firestore here
+      router.push("/dashboard");
+    } catch (error: any) {
+      console.error("Error signing up: ", error);
+      toast({
+        variant: "destructive",
+        title: "Gagal Mendaftar",
+        description: error.message,
+      });
+    }
+  };
+
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
       <div className="mb-6 flex items-center gap-2 text-2xl font-bold text-foreground">
         <Logo className="h-8 w-8" />
-        <h1 className="font-headline text-2xl">NEO GROSIR</h1>
+        <h1 className="font-headline text-2xl">PENJUALAN NEO GROUP MADIUN</h1>
       </div>
       <Card className="w-full max-w-sm">
         <CardHeader>
@@ -35,15 +87,28 @@ export default function LoginPage() {
               type="email"
               placeholder="sales@example.com"
               required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="password">Password</Label>
-            <Input id="password" type="password" required />
+            <Input
+              id="password"
+              type="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           </div>
           <div className="grid gap-2">
             <Label>Role</Label>
-            <RadioGroup defaultValue="salesperson" className="flex gap-4">
+            <RadioGroup
+              defaultValue="salesperson"
+              className="flex gap-4"
+              value={role}
+              onValueChange={setRole}
+            >
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="salesperson" id="r1" />
                 <Label htmlFor="r1">Salesperson</Label>
@@ -56,17 +121,14 @@ export default function LoginPage() {
           </div>
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
-          <Button className="w-full" asChild>
-            <Link href="/dashboard">Sign in</Link>
+          <Button className="w-full" onClick={handleSignIn}>
+            Sign in
           </Button>
           <div className="text-center text-sm text-muted-foreground">
             Don&apos;t have an account?{" "}
-            <Link
-              href="#"
-              className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
-            >
-              Contact Admin
-            </Link>
+            <Button variant="link" className="p-0 h-auto" onClick={handleSignUp}>
+              Sign up
+            </Button>
           </div>
         </CardFooter>
       </Card>
