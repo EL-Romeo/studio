@@ -36,6 +36,12 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs"
 import { sales } from "@/app/lib/placeholder-data"
 
 function statusToVariant(status: 'Paid' | 'Pending' | 'Overdue'): "default" | "secondary" | "destructive" {
@@ -51,95 +57,126 @@ function statusToVariant(status: 'Paid' | 'Pending' | 'Overdue'): "default" | "s
 
 export default function SalesPage() {
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex justify-between items-center">
-          <div>
-            <CardTitle>Sales</CardTitle>
-            <CardDescription>Manage your sales transactions.</CardDescription>
-          </div>
+    <Tabs defaultValue="list">
+      <div className="flex items-center justify-between">
+        <TabsList>
+          <TabsTrigger value="list">Daftar Penjualan</TabsTrigger>
+          <TabsTrigger value="report">Laporan Penjualan</TabsTrigger>
+          <TabsTrigger value="category_report">Laporan per Kategori</TabsTrigger>
+        </TabsList>
+        <div className="ml-auto flex items-center gap-2">
           <Dialog>
             <DialogTrigger asChild>
-              <Button>Add Sale</Button>
+              <Button>Penjualan Baru</Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px]">
               <DialogHeader>
-                <DialogTitle>Add New Sale</DialogTitle>
+                <DialogTitle>Tambah Penjualan Baru</DialogTitle>
                 <DialogDescription>
-                  Enter the details for the new sale. Click save when you're done.
+                  Masukkan detail untuk penjualan baru. Klik simpan jika sudah selesai.
                 </DialogDescription>
               </DialogHeader>
               <div className="grid gap-4 py-4">
                 <div className="grid grid-cols-4 items-center gap-4">
                   <Label htmlFor="customerName" className="text-right">
-                    Customer
+                    Pelanggan
                   </Label>
                   <Input id="customerName" placeholder="John Doe" className="col-span-3" />
                 </div>
                 <div className="grid grid-cols-4 items-center gap-4">
                   <Label htmlFor="total" className="text-right">
-                    Amount
+                    Jumlah
                   </Label>
                   <Input id="total" type="number" placeholder="150.00" className="col-span-3" />
                 </div>
               </div>
               <DialogFooter>
-                <Button type="submit">Save sale</Button>
+                <Button type="submit">Simpan Penjualan</Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>
         </div>
-      </CardHeader>
-      <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Invoice</TableHead>
-              <TableHead>Customer</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead className="text-right">Amount</TableHead>
-              <TableHead>
-                <span className="sr-only">Actions</span>
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {sales.map((sale) => (
-              <TableRow key={sale.id}>
-                <TableCell className="font-medium">{sale.id}</TableCell>
-                <TableCell>{sale.customerName}</TableCell>
-                <TableCell>
-                  <Badge variant={statusToVariant(sale.status)}>{sale.status}</Badge>
-                </TableCell>
-                <TableCell>{new Date(sale.date).toLocaleDateString()}</TableCell>
-                <TableCell className="text-right">${sale.total.toFixed(2)}</TableCell>
-                <TableCell>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button aria-haspopup="true" size="icon" variant="ghost">
-                        <MoreHorizontal className="h-4 w-4" />
-                        <span className="sr-only">Toggle menu</span>
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
-                      <DropdownMenuItem>View Details</DropdownMenuItem>
-                      <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </CardContent>
-      <CardFooter>
-        <div className="text-xs text-muted-foreground">
-          Showing <strong>1-{sales.length}</strong> of <strong>{sales.length}</strong> sales
-        </div>
-      </CardFooter>
-    </Card>
+      </div>
+      <TabsContent value="list">
+        <Card>
+          <CardHeader>
+            <CardTitle>Penjualan</CardTitle>
+            <CardDescription>Kelola transaksi penjualan Anda.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Invoice</TableHead>
+                  <TableHead>Pelanggan</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Tanggal</TableHead>
+                  <TableHead className="text-right">Jumlah</TableHead>
+                  <TableHead>
+                    <span className="sr-only">Aksi</span>
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {sales.map((sale) => (
+                  <TableRow key={sale.id}>
+                    <TableCell className="font-medium">{sale.id}</TableCell>
+                    <TableCell>{sale.customerName}</TableCell>
+                    <TableCell>
+                      <Badge variant={statusToVariant(sale.status)}>{sale.status}</Badge>
+                    </TableCell>
+                    <TableCell>{new Date(sale.date).toLocaleDateString()}</TableCell>
+                    <TableCell className="text-right">${sale.total.toFixed(2)}</TableCell>
+                    <TableCell>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button aria-haspopup="true" size="icon" variant="ghost">
+                            <MoreHorizontal className="h-4 w-4" />
+                            <span className="sr-only">Toggle menu</span>
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuLabel>Aksi</DropdownMenuLabel>
+                          <DropdownMenuItem>Ubah</DropdownMenuItem>
+                          <DropdownMenuItem>Lihat Detail</DropdownMenuItem>
+                          <DropdownMenuItem className="text-destructive">Hapus</DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+          <CardFooter>
+            <div className="text-xs text-muted-foreground">
+              Menampilkan <strong>1-{sales.length}</strong> dari <strong>{sales.length}</strong> penjualan
+            </div>
+          </CardFooter>
+        </Card>
+      </TabsContent>
+      <TabsContent value="report">
+        <Card>
+          <CardHeader>
+            <CardTitle>Laporan Penjualan</CardTitle>
+            <CardDescription>Ringkasan laporan penjualan Anda.</CardDescription>
+          </CardHeader>
+          <CardContent className="text-center py-12">
+            <p className="text-muted-foreground">Fungsi laporan penjualan akan tersedia di sini.</p>
+          </CardContent>
+        </Card>
+      </TabsContent>
+      <TabsContent value="category_report">
+        <Card>
+          <CardHeader>
+            <CardTitle>Laporan Penjualan per Kategori</CardTitle>
+            <CardDescription>Rincian penjualan berdasarkan kategori produk.</CardDescription>
+          </CardHeader>
+          <CardContent className="text-center py-12">
+            <p className="text-muted-foreground">Fungsi laporan penjualan per kategori akan tersedia di sini.</p>
+          </CardContent>
+        </Card>
+      </TabsContent>
+    </Tabs>
   )
 }

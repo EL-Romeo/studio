@@ -57,7 +57,7 @@ export default function AppLayout({
               </Link>
               <Link
                 href="/sales"
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sidebar-foreground transition-all hover:text-sidebar-foreground hover:bg-sidebar-accent"
+                className="flex items-center gap-3 rounded-lg bg-accent px-3 py-2 text-accent-foreground font-bold transition-all"
               >
                 <ShoppingCart className="h-4 w-4" />
                 Sales
@@ -71,7 +71,7 @@ export default function AppLayout({
               </Link>
               <Link
                 href="/inventory"
-                className="flex items-center gap-3 rounded-lg bg-accent px-3 py-2 text-accent-foreground font-bold transition-all"
+                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sidebar-foreground transition-all hover:text-sidebar-foreground hover:bg-sidebar-accent"
               >
                 <Users className="h-4 w-4" />
                 Kelola Barang
@@ -111,7 +111,7 @@ export default function AppLayout({
                 </Link>
                 <Link
                   href="/sales"
-                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-sidebar-foreground hover:text-foreground"
+                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl bg-accent px-3 py-2 text-accent-foreground hover:text-foreground"
                 >
                   <ShoppingCart className="h-5 w-5" />
                   Sales
@@ -125,7 +125,7 @@ export default function AppLayout({
                 </Link>
                 <Link
                   href="/inventory"
-                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl bg-accent px-3 py-2 text-accent-foreground hover:text-foreground"
+                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-sidebar-foreground hover:text-foreground"
                 >
                   <Users className="h-5 w-5" />
                   Kelola Barang
