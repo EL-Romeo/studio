@@ -1,7 +1,6 @@
 "use client"
 import {
   Activity,
-  ArrowUpRight,
   CreditCard,
   DollarSign,
   Users,
@@ -12,8 +11,6 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
@@ -51,18 +48,18 @@ export default function Dashboard() {
 
   useEffect(() => {
     setChartData([
-      { name: "Jan", total: Math.floor(Math.random() * 5000) + 1000 },
-      { name: "Feb", total: Math.floor(Math.random() * 5000) + 1000 },
-      { name: "Mar", total: Math.floor(Math.random() * 5000) + 1000 },
-      { name: "Apr", total: Math.floor(Math.random() * 5000) + 1000 },
-      { name: "May", total: Math.floor(Math.random() * 5000) + 1000 },
-      { name: "Jun", total: Math.floor(Math.random() * 5000) + 1000 },
-      { name: "Jul", total: Math.floor(Math.random() * 5000) + 1000 },
-      { name: "Aug", total: Math.floor(Math.random() * 5000) + 1000 },
-      { name: "Sep", total: Math.floor(Math.random() * 5000) + 1000 },
-      { name: "Oct", total: Math.floor(Math.random() * 5000) + 1000 },
-      { name: "Nov", total: Math.floor(Math.random() * 5000) + 1000 },
-      { name: "Dec", total: Math.floor(Math.random() * 5000) + 1000 },
+      { name: "Jan", total: 0 },
+      { name: "Feb", total: 0 },
+      { name: "Mar", total: 0 },
+      { name: "Apr", total: 0 },
+      { name: "May", total: 0 },
+      { name: "Jun", total: 0 },
+      { name: "Jul", total: 0 },
+      { name: "Aug", total: 0 },
+      { name: "Sep", total: 0 },
+      { name: "Oct", total: 0 },
+      { name: "Nov", total: 0 },
+      { name: "Dec", total: 0 },
     ])
   }, [])
 
@@ -93,9 +90,9 @@ export default function Dashboard() {
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">Rp 45.231.890</div>
+            <div className="text-2xl font-bold">Rp 0</div>
             <p className="text-xs text-muted-foreground">
-              +20.1% dari bulan lalu
+              +0% dari bulan lalu
             </p>
           </CardContent>
         </Card>
@@ -107,9 +104,9 @@ export default function Dashboard() {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+2350</div>
+            <div className="text-2xl font-bold">0</div>
             <p className="text-xs text-muted-foreground">
-              +180.1% dari bulan lalu
+              +0% dari bulan lalu
             </p>
           </CardContent>
         </Card>
@@ -119,9 +116,9 @@ export default function Dashboard() {
             <CreditCard className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+12,234</div>
+            <div className="text-2xl font-bold">0</div>
             <p className="text-xs text-muted-foreground">
-              +19% dari bulan lalu
+              +0% dari bulan lalu
             </p>
           </CardContent>
         </Card>
@@ -131,9 +128,9 @@ export default function Dashboard() {
             <Activity className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+573</div>
+            <div className="text-2xl font-bold">0</div>
             <p className="text-xs text-muted-foreground">
-              +201 sejak jam terakhir
+              +0 sejak jam terakhir
             </p>
           </CardContent>
         </Card>
@@ -206,5 +203,3 @@ export default function Dashboard() {
     </>
   )
 }
-
-    
