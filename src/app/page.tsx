@@ -64,12 +64,12 @@ export default function LoginPage() {
     } catch (error: any) {
       console.error("Error signing in: ", error);
       let description = "Terjadi kesalahan saat mencoba masuk.";
-      if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+      if (error.code === 'auth/configuration-not-found') {
+        description = "METODE LOGIN NONAKTIF: Anda perlu mengaktifkan login dengan Email/Password di Firebase Console untuk proyek Anda.";
+      } else if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
         description = "Email atau password yang Anda masukkan salah.";
       } else if (error.code === 'auth/invalid-email') {
         description = "Format email yang Anda masukkan tidak valid.";
-      } else if (error.code === 'auth/configuration-not-found') {
-        description = "Konfigurasi otentikasi tidak ditemukan. Harap aktifkan login dengan email/password di Firebase Console Anda.";
       }
       toast({
         variant: "destructive",
@@ -113,6 +113,8 @@ export default function LoginPage() {
         description = "Password terlalu lemah. Gunakan minimal 6 karakter.";
       } else if (error.code === 'auth/invalid-email') {
         description = "Format email yang Anda masukkan tidak valid.";
+      } else if (error.code === 'auth/configuration-not-found') {
+        description = "METODE LOGIN NONAKTIF: Anda perlu mengaktifkan login dengan Email/Password di Firebase Console untuk proyek Anda.";
       }
       toast({
         variant: "destructive",
