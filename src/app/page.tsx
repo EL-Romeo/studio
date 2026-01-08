@@ -34,34 +34,65 @@ export default function LoginPage() {
 
   const handleSignIn = async () => {
     if (!auth) return;
+
+    if (!email || !password) {
+      toast({
+        variant: "destructive",
+        title: "Input Tidak Lengkap",
+        description: "Mohon masukkan email dan password.",
+      });
+      return;
+    }
+
     try {
       await signInWithEmailAndPassword(auth, email, password);
       router.push("/dashboard");
     } catch (error: any) {
       console.error("Error signing in: ", error);
+      let description = "Terjadi kesalahan saat mencoba masuk.";
+      if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+        description = "Email atau password yang Anda masukkan salah.";
+      } else if (error.code === 'auth/invalid-email') {
+        description = "Format email yang Anda masukkan tidak valid.";
+      }
       toast({
         variant: "destructive",
         title: "Gagal Masuk",
-        description: error.message,
+        description: description,
       });
     }
   };
 
-  // This is a simplified signup for demo purposes.
-  // In a real app, you'd likely have a separate signup page
-  // or a more robust user creation flow.
   const handleSignUp = async () => {
     if (!auth) return;
+
+     if (!email || !password) {
+      toast({
+        variant: "destructive",
+        title: "Input Tidak Lengkap",
+        description: "Mohon masukkan email dan password untuk mendaftar.",
+      });
+      return;
+    }
+
     try {
       await createUserWithEmailAndPassword(auth, email, password);
       // You might want to store the role in Firestore here
       router.push("/dashboard");
     } catch (error: any) {
       console.error("Error signing up: ", error);
+      let description = "Terjadi kesalahan saat mencoba mendaftar.";
+       if (error.code === 'auth/email-already-in-use') {
+        description = "Email ini sudah terdaftar. Silakan coba masuk.";
+      } else if (error.code === 'auth/weak-password') {
+        description = "Password terlalu lemah. Gunakan minimal 6 karakter.";
+      } else if (error.code === 'auth/invalid-email') {
+        description = "Format email yang Anda masukkan tidak valid.";
+      }
       toast({
         variant: "destructive",
         title: "Gagal Mendaftar",
-        description: error.message,
+        description: description,
       });
     }
   };
