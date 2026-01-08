@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "VentaPro",
+  title: "NEO GROSIR",
   description: "Aplikasi manajemen penjualan dan inventaris yang efisien.",
 };
 
