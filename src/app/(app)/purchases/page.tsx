@@ -25,6 +25,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs"
 import { purchases } from "@/app/lib/placeholder-data"
 
 function statusToVariant(status: 'Received' | 'Ordered' | 'Pending'): "default" | "secondary" | "outline" {
@@ -40,65 +46,96 @@ function statusToVariant(status: 'Received' | 'Ordered' | 'Pending'): "default" 
 
 export default function PurchasesPage() {
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex justify-between items-center">
-            <div>
-                <CardTitle>Purchases</CardTitle>
-                <CardDescription>Manage your purchase orders.</CardDescription>
+    <Tabs defaultValue="list">
+      <div className="flex items-center justify-between">
+        <TabsList>
+          <TabsTrigger value="list">Daftar Pembelian</TabsTrigger>
+          <TabsTrigger value="report">Laporan Pembelian</TabsTrigger>
+          <TabsTrigger value="category_report">Laporan per Kategori</TabsTrigger>
+        </TabsList>
+        <div className="ml-auto flex items-center gap-2">
+          <Button>Pembelian Baru</Button>
+        </div>
+      </div>
+      <TabsContent value="list">
+        <Card>
+          <CardHeader>
+            <CardTitle>Pembelian</CardTitle>
+            <CardDescription>Kelola pesanan pembelian Anda.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>No. PO</TableHead>
+                  <TableHead>Pemasok</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Tanggal</TableHead>
+                  <TableHead className="text-right">Jumlah</TableHead>
+                  <TableHead>
+                    <span className="sr-only">Aksi</span>
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {purchases.map((purchase) => (
+                  <TableRow key={purchase.id}>
+                    <TableCell className="font-medium">{purchase.id}</TableCell>
+                    <TableCell>{purchase.supplierName}</TableCell>
+                    <TableCell>
+                      <Badge variant={statusToVariant(purchase.status)}>{purchase.status}</Badge>
+                    </TableCell>
+                    <TableCell>{new Date(purchase.date).toLocaleDateString()}</TableCell>
+                    <TableCell className="text-right">${purchase.total.toFixed(2)}</TableCell>
+                    <TableCell>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button aria-haspopup="true" size="icon" variant="ghost">
+                            <MoreHorizontal className="h-4 w-4" />
+                            <span className="sr-only">Toggle menu</span>
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuLabel>Aksi</DropdownMenuLabel>
+                          <DropdownMenuItem>Ubah</DropdownMenuItem>
+                          <DropdownMenuItem>Lihat Detail</DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+          <CardFooter>
+            <div className="text-xs text-muted-foreground">
+              Menampilkan <strong>1-{purchases.length}</strong> dari <strong>{purchases.length}</strong> pembelian
             </div>
-            <Button>Add Purchase</Button>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>PO Number</TableHead>
-              <TableHead>Supplier</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead className="text-right">Amount</TableHead>
-              <TableHead>
-                <span className="sr-only">Actions</span>
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {purchases.map((purchase) => (
-              <TableRow key={purchase.id}>
-                <TableCell className="font-medium">{purchase.id}</TableCell>
-                <TableCell>{purchase.supplierName}</TableCell>
-                <TableCell>
-                  <Badge variant={statusToVariant(purchase.status)}>{purchase.status}</Badge>
-                </TableCell>
-                <TableCell>{new Date(purchase.date).toLocaleDateString()}</TableCell>
-                <TableCell className="text-right">${purchase.total.toFixed(2)}</TableCell>
-                <TableCell>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button aria-haspopup="true" size="icon" variant="ghost">
-                        <MoreHorizontal className="h-4 w-4" />
-                        <span className="sr-only">Toggle menu</span>
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
-                      <DropdownMenuItem>View Details</DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </CardContent>
-      <CardFooter>
-        <div className="text-xs text-muted-foreground">
-          Showing <strong>1-{purchases.length}</strong> of <strong>{purchases.length}</strong> purchases
-        </div>
-      </CardFooter>
-    </Card>
+          </CardFooter>
+        </Card>
+      </TabsContent>
+      <TabsContent value="report">
+        <Card>
+          <CardHeader>
+            <CardTitle>Laporan Pembelian</CardTitle>
+            <CardDescription>Ringkasan laporan pembelian Anda.</CardDescription>
+          </CardHeader>
+          <CardContent className="text-center py-12">
+            <p className="text-muted-foreground">Fungsi laporan pembelian akan tersedia di sini.</p>
+          </CardContent>
+        </Card>
+      </TabsContent>
+      <TabsContent value="category_report">
+        <Card>
+          <CardHeader>
+            <CardTitle>Laporan Pembelian per Kategori</CardTitle>
+            <CardDescription>Rincian pembelian berdasarkan kategori produk.</CardDescription>
+          </CardHeader>
+          <CardContent className="text-center py-12">
+            <p className="text-muted-foreground">Fungsi laporan pembelian per kategori akan tersedia di sini.</p>
+          </CardContent>
+        </Card>
+      </TabsContent>
+    </Tabs>
   )
 }
